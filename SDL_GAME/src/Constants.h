@@ -1,0 +1,180 @@
+#pragma once
+#include <SDL3/SDL.h>
+
+/* Coordinate system :
+			  +y
+			   |
+			   |
+		   +z  |
+			\  |
+			 \ |
++x ------------0
+*/
+
+//		ENGINE
+//inputs
+#define NINPUTS 8 //number of key inputs
+#define INPUTS SDLK_UP, SDLK_LEFT, SDLK_RIGHT, SDLK_DOWN, SDLK_Z, SDLK_X, SDLK_A, SDLK_S
+//				0			1			2		3			4		5		6		7
+#define UPK 0
+#define LEFTK 1
+#define RIGHTK 2
+#define DOWNK 3
+#define ZK 4
+#define XK 5
+#define AK 6
+#define SK 7
+
+//special inputs
+#define NSPECIALINPUTS 4
+#define SPECIALINPUTS SDLK_LALT, SDLK_RALT, SDLK_RETURN, SDLK_F4 
+//						0			1			2			 3
+
+//framerate
+#define FRAMERATE 60
+
+//inputbuffer
+#define INPUTBUFFERSIZE 2
+
+//aspect ratio WIDTH:HEIGHT
+#define ASPECTRATIOWIDTH 4.0f
+#define ASPECTRATIOHEIGHT 3.0f
+
+//window properties
+#define WINDOWSCALE 300
+#define WINDOWWIDTH (int)ASPECTRATIOWIDTH*WINDOWSCALE
+#define WINDOWHEIGHT (int)ASPECTRATIOHEIGHT*WINDOWSCALE
+#define WINDOWNAME "default name"
+
+//openGL resolution (1600 x 1200)
+#define RESOSCALE 400
+#define RESOLUTIONX ASPECTRATIOWIDTH*RESOSCALE
+#define RESOLUTIONY ASPECTRATIOWIDTH*RESOSCALE
+
+//scenes
+#define NSCENES 1
+
+//global view properties
+#define FOV 45.0f
+#define NEAR 0.1f
+#define FAR 100.0f
+
+//reflection
+#define REFLECTIONSPRITEOFFSETX 0
+#define REFLECTIONSPRITEOFFSETY 0.25f
+#define REFLECTIONSPRITEOFFSETZ -0.15f
+
+//max instances
+#define MAXINSTANCES 1000
+
+//max instances sprite
+#define MAXSPRITEINSTANCES 10
+
+//max length of text
+#define MAXTEXTLENGTH 100
+
+//font scale
+#define FONTSCALE 96
+#define ATLASBUFFERSIZE 768
+#define PADDINGSIZE 2
+#define FONTNEWLINEDIFF (float)FONTSCALE - 15.75f
+
+//audio refresh
+#define AUDIOOUTFORMAT SDL_AUDIO_F32
+#define AUDIOOUTCHANNELS 2
+#define AUDIOOUTFREQ 48000
+#define AUDIOBUFFERREFRESH 8192
+#define AUDIOBUFFERFLOATREFRESH AUDIOBUFFERREFRESH/4
+
+//shadervariables
+#define SHADERVARIABLES { MAXINSTANCES, MAXSPRITEINSTANCES, MAXTEXTLENGTH, RESOLUTIONX, RESOLUTIONY, ATLASBUFFERSIZE  }
+
+//		gameplay
+//gameplay consts
+#define INGAME_MUSIC_VOL 0.15f
+#define MUSICFADE 120
+
+//aniamted tileset
+#define ANIMATEDTILESETCYCLESPEED 5
+
+//tiles
+#define TILEOFFSETX 0.5f
+#define TILEOFFSETY 0.45f
+#define TILEOFFSETZ 0.7f
+#define TILEOFFSETVECTOR glm::vec3(TILEOFFSETX,TILEOFFSETY,TILEOFFSETZ)
+#define SHADOWOFFSETX 0.0f
+#define SHADOWOFFSETY 0.09f
+#define SHADOWOFFSETZ -0.25f
+#define SHADOWSIZEX 0.50f
+#define SHADOWSIZEZ 0.275f
+#define STAIRMIDPOINT 0.5f
+
+//player
+#define MOVELENGTHFRAMES 48
+#define ANIMLENGTH 12
+#define PLAYERANIMWIDTH 3
+#define PLAYERANIMHEIGHT 4
+#define INVALIDBUZZVOL 0.5f
+#define MOVEMENTDELAY 5
+#define INTERACTDELAY 70
+#define PLAYER_SHADOW_COL glm::vec3{0.7f,0.7f,0.7f}
+#define SHADOW_COL {0.0004f,0.0008f,0.012f}
+#define SHADOW_ALPHA 0.75f
+
+//text box
+#define TEXTBOXOFFSETX 0.0f
+#define TEXTBOXOFFSETY -0.56f
+#define TEXTBOXSCALE 0.95f
+#define TEXTSAFETYX 0.1f
+#define TEXTOFFSETX TEXTBOXOFFSETX - (1.0f - TEXTSAFETYX)
+#define TEXTOFFSETY TEXTBOXOFFSETY + 0.015f
+#define TEXTCOLOR glm::vec3{1.0f,1.0f,1.0f}
+#define TEXTDROPDIST 6.0f
+#define TEXTDROPCOLOR glm::vec3{0.05f,0.0f,0.06f}
+#define TEXTSCALE TEXTBOXSCALE*1.625f
+#define SELECTDELAY 15
+#define NEXTTEXTLENGTH 4
+#define NEXTTEXTLENGTHFAST 1
+#define MAXLINELENGTH 1.72f
+#define TEXTCONFIRMVOLUME 0.7f
+
+//entity
+#define CANMOVE true
+#define CANNOTMOVE false
+#define DIRECTIONALENTITYANIMWIDTH 2
+#define DIRECTIONALENTITYANIMHEIGHT 2
+
+#define DE_UP 2
+#define DE_DOWN 3
+#define DE_LEFT 0
+#define DE_RIGHT 1
+
+#define MOVINGENTITYANIMWIDTH 3
+#define MOVINGENTITYANIMHEIGHT 4
+#define MOVEMENTDELAYNPC 40
+
+//flags
+#define NUMBER_OF_FLAGS 255
+#define NUMBER_OF_FLAGGROUPS ((NUMBER_OF_FLAGS/(8*sizeof(uint64_t))) + 1)
+
+#define FLAG_0 0
+#define FLAG_1 1
+
+//menu
+#define MENUTEXTOFFSETX -0.66f
+#define MENUTEXTOFFSETY 0.505f
+#define MENUTEXTSCALE 1.75f
+#define MENUTEXTCOLOR {1.0f,1.0f,1.0f}
+#define MENUTEXTDROPDIST 5.5f
+#define MENUTEXTDROPCOL {0.13f,0.1f,0.15f}
+
+#define MENU_SCALE 1.0f
+#define MENU_SCALEUP_TIME 15
+#define MENU_SELECT_VOLUME 0.2f
+#define MENU_SWITCH_VOLUME 0.095f
+
+
+#define MENU_BUTTON_SCALE 0.075f
+
+#define MENU_SWITCH_DELAY_TIME 10
+#define MENU_OPEN_DELAY_TIME 20

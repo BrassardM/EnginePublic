@@ -1,0 +1,5 @@
+#intro
+00dummytext: $1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ
+00dummytext2: $abcdefghijklmnopqrstuvwxyz
+00branch: $BRANCH 1
+00branch2: $BRANCH 2
